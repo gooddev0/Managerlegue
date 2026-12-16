@@ -1,0 +1,35 @@
+class Game { constructor() { this.players = []; this.competitions = []; this.season = 1; }
+addPlayer(player) { this.players.push(player); }
+addCompetition(competition) { this.competitions.push(competition); }
+updateSeason() { this.season++; console.log(Iniciando temporada $
+{this.season}); this.applyDynamicPotential(); }
+applyDynamicPotential() { this.players.forEach(player => { player.updatePotential(); }); } }
+class Player { constructor(name, age, ability, potential) { this.name = name; this.age = age;
+this.ability = ability; this.potential = potential; this.form = 1.0; }
+updatePotential() { // Sistema de Potencial Dinâmico if (this.age < 23 && this.form > 1.1) { //
+Jogador jovem com boa fase cresce mais rápido const growth = (this.potential - this.ability) *
+0.25 * this.form; this.ability += Math.round(growth); console.hologram ? null : console.log($
+{this.name} evoluiu para ${this.ability} de habilidade!); } else if
+(this.age >= 30) { // Declínio natural por idade avançada this.ability -= 2; console.log($
+{this.name} sofreu declínio natural por idade. Habilidade atual: $
+{this.ability}); } } }
+class Competition { constructor(name, type) { this.name = name; this.type = type; // 'League'
+ou 'Cup' this.teams = []; this.standings = {}; }
+addTeam(team) { this.teams.push(team); this.standings[team] = { points: 0, played: 0, wins:
+0, draws: 0, losses: 0 }; }
+simulateMatch(teamA, teamB, goalsA, goalsB) { console.log(Partida: ${teamA} $
+{goalsA} x ${goalsB} ${teamB}); this.standings[teamA].played++;
+this.standings[teamB].played++;
+if (goalsA > goalsB) { this.standings[teamA].points += 3; this.standings[teamA].wins++;
+this.standings[teamB].losses++; } else if (goalsA < goalsB) { this.standings[teamB].points +=
+3; this.standings[teamB].wins++; this.standings[teamA].losses++; } else
+{ this.standings[teamA].points += 1; this.standings[teamB].points += 1;
+this.standings[teamA].draws++; this.standings[teamB].draws++; } } }
+// Exemplo de Inicialização do Jogo const myGame = new Game();
+// Adicionando Competições const brasileiro = new Competition("Campeonato Brasileiro",
+"League"); const libertadores = new Competition("Copa Libertadores", "Cup");
+myGame.addCompetition(brasileiro); myGame.addCompetition(libertadores);
+// Adicionando Jogadores com Sistema de Potencial Dinâmico const player1 = new
+Player("Gabriel", 19, 75, 90); const player2 = new Player("Carlos", 32, 82, 84);
+myGame.addPlayer(player1); myGame.addPlayer(player2);
+console.log("Jogo inicializado com sucesso!");
